@@ -12,9 +12,6 @@ sys.path.insert(0, str(BASE_DIR))
 
 from backend.config import Config, ensure_dirs
 from backend.routes.auth import auth_bp
-from backend.routes.dashboard import dashboard_bp
-from backend.routes.analysis import analysis_bp
-from backend.routes.data import data_bp
 from backend.routes.ads import ads_bp
 from backend.utils.response import fail
 
@@ -29,15 +26,12 @@ def create_app():
     app.permanent_session_lifetime = timedelta(hours=8)
     ensure_dirs()
 
+    # 只注册认证 + ADS 看板两个蓝图，其余路由已移除
     app.register_blueprint(auth_bp)
-    app.register_blueprint(dashboard_bp)
-    app.register_blueprint(analysis_bp)
-    app.register_blueprint(data_bp)
     app.register_blueprint(ads_bp)
 
     @app.get("/")
     def index():
-        # 已登录进看板，未登录去登录页（页面在阶段 4 补，先占位）
         return redirect("/dashboard" if session.get("user_id") else "/login")
 
     @app.get("/login")
@@ -50,18 +44,6 @@ def create_app():
     def register_page():
         return render_template("register.html")
 
-    @app.get("/analysis")
-    def analysis_page():
-        if not session.get("user_id"):
-            return redirect("/login")
-        return render_template("analysis.html")
-
-    @app.get("/manage")
-    def manage_page():
-        if not session.get("user_id"):
-            return redirect("/login")
-        return render_template("manage.html")
-
     @app.get("/dashboard")
     def dashboard_page():
         if not session.get("user_id"):
@@ -70,7 +52,7 @@ def create_app():
 
     @app.get("/api/health")
     def health():
-        return {"code": 0, "msg": "ok", "data": {"service": "smart-employment", "status": "running"}}
+        return {"code": 0, "msg": "ok", "data": {"service": "enterprise-hr-dw", "status": "running"}}
 
     @app.errorhandler(404)
     def not_found(_):
@@ -89,7 +71,7 @@ if __name__ == "__main__":
     host = os.getenv("APP_HOST", "127.0.0.1")
     port = int(os.getenv("APP_PORT", "5000"))
     print("=" * 50)
-    print(f"智就业平台已启动：http://{host}:{port}")
+    print(f"企业 HR 数仓 ADS 看板已启动：http://{host}:{port}")
     print(f"健康检查：http://{host}:{port}/api/health")
     print("=" * 50)
     app.run(host=host, port=port, debug=True)
