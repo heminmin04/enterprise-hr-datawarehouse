@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 智就业平台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-brand">
+    <div>
+      <h1>智就业</h1>
+      <p class="sub">大学生就业数据分析平台<br>采集 · 清洗 · 建模 · 分析 · 可视化</p>
+    </div>
+    <p class="meta">
+      数据来源：阿里云天池公开数据集<br>
+      校级 / 学院两级权限 · 全流程可追溯
+    </p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>账号登录</h2>
+      <p class="desc">请输入账号密码进入系统</p>
+
+      <div id="msg" class="msg"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="username">用户名</label>
+          <input id="username" name="username" type="text" placeholder="请输入用户名" maxlength="20" required>
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" placeholder="请输入密码" maxlength="32" required>
+        </div>
+        <button class="btn" id="submitBtn" type="submit">登 录</button>
+      </form>
+
+      <p class="auth-foot">还没有账号？<a href="/register">立即注册</a></p>
+      <p class="auth-foot" style="margin-top:8px;font-size:12px;">测试账号：admin / admin123</p>
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script>
+  const form = document.getElementById("loginForm");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideMsg(msg);
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    if (!username || !password) {
+      showMsg(msg, "请填写用户名和密码");
+      return;
+    }
+    setLoading(btn, true, "登录中...");
+    const res = await api("/api/auth/login", { method: "POST", body: { username, password } });
+    setLoading(btn, false);
+    if (res.code === 0) {
+      showMsg(msg, "登录成功，正在进入系统...", "success");
+      setTimeout(() => (window.location.href = "/dashboard"), 500);
+    } else {
+      showMsg(msg, res.msg || "登录失败");
+    }
+  });
+</script>
+</body>
+</html>

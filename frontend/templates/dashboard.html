@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业用工分析看板 | 智就业数仓</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="logo">🏢 智就业数仓</div>
+    <nav class="nav">
+      <a href="/dashboard" class="nav-item active">📊 HR 看板</a>
+      <a href="/analysis"  class="nav-item">🔍 多维分析</a>
+      <a href="/manage"    class="nav-item">📥 数据管理</a>
+    </nav>
+    <div class="user-block">
+      <div id="user-info">加载中…</div>
+      <button onclick="logout()" class="btn-logout">退出</button>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <main class="main">
+    <!-- 顶部：筛选器 -->
+    <header class="topbar">
+      <div class="title">HR 核心指标看板</div>
+      <div class="filters">
+        <label>年份 <select id="sel-year"></select></label>
+        <label>部门
+          <select id="sel-dept">
+            <option value="0">全公司</option>
+          </select>
+        </label>
+        <button id="btn-refresh" class="btn-primary">刷新</button>
+      </div>
+    </header>
+
+    <!-- KPI 卡 -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">年初在职</div>
+        <div class="kpi-value" id="kpi-headcount">—</div>
+        <div class="kpi-trend" id="kpi-headcount-sub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">年度入职</div>
+        <div class="kpi-value" id="kpi-hire">—</div>
+        <div class="kpi-trend" id="kpi-hire-sub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">年度离职</div>
+        <div class="kpi-value" id="kpi-quit">—</div>
+        <div class="kpi-trend" id="kpi-quit-sub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">年度离职率</div>
+        <div class="kpi-value" id="kpi-turnover">—</div>
+        <div class="kpi-trend" id="kpi-turnover-sub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">人均实发工资</div>
+        <div class="kpi-value" id="kpi-avgsal">—</div>
+        <div class="kpi-trend">当年薪资均值</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">年度薪资总额</div>
+        <div class="kpi-value" id="kpi-payroll">—</div>
+        <div class="kpi-trend">单位：万元</div>
+      </div>
+    </section>
+
+    <!-- 图表 -->
+    <section class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">招聘漏斗（按季度）</div>
+        <div id="chart-funnel" class="chart-box"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">入职 Cohort 留存（M1/M3/M6/M12）</div>
+        <div id="chart-retention" class="chart-box"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">部门均薪（万元）</div>
+        <div id="chart-salary" class="chart-box"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">年度离职率（%）</div>
+        <div id="chart-turnover" class="chart-box"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">部门绩效评级分布（2025）</div>
+        <div id="chart-perf" class="chart-box"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">薪资分位（部门 × 分位数）</div>
+        <div id="chart-percentile" class="chart-box"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      数据源：Hive ADS 层 · 技术栈：Hive 3.1.2 + Spark SQL 3.3.1 + Flask · SCD2 拉链表 + 分区分桶
+    </footer>
+  </main>
+</div>
+
+<script src="/static/js/echarts.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

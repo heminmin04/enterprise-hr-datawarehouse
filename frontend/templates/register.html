@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 智就业平台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-brand">
+    <div>
+      <h1>智就业</h1>
+      <p class="sub">大学生就业数据分析平台<br>校级管理员看全校 · 学院负责人看本院</p>
+    </div>
+    <p class="meta">
+      注册后默认可用全部看板功能<br>
+      数据范围为所选学院
+    </p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>注册账号</h2>
+      <p class="desc">请填写以下信息完成注册</p>
+
+      <div id="msg" class="msg"></div>
+
+      <form id="regForm" autocomplete="off">
+        <div class="row2">
+          <div class="field">
+            <label for="username">用户名</label>
+            <input id="username" type="text" placeholder="4-20 位字母/数字" maxlength="20" required>
+          </div>
+          <div class="field">
+            <label for="real_name">姓名</label>
+            <input id="real_name" type="text" placeholder="真实姓名" maxlength="20" required>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" type="password" placeholder="至少 6 位" maxlength="32" required>
+          </div>
+          <div class="field">
+            <label for="password2">确认密码</label>
+            <input id="password2" type="password" placeholder="再次输入" maxlength="32" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="role">角色</label>
+          <select id="role">
+            <option value="college">学院负责人</option>
+            <option value="admin">校级管理员</option>
+          </select>
+        </div>
+
+        <div class="field" id="collegeField">
+          <label for="college_id">所属学院</label>
+          <select id="college_id">
+            <option value="">加载中...</option>
+          </select>
+        </div>
+
+        <button class="btn" id="submitBtn" type="submit">注 册</button>
+      </form>
+
+      <p class="auth-foot">已有账号？<a href="/login">返回登录</a></p>
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script>
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("submitBtn");
+  const roleSel = document.getElementById("role");
+  const collegeSel = document.getElementById("college_id");
+  const collegeField = document.getElementById("collegeField");
+
+  // 加载学院下拉
+  (async () => {
+    const res = await api("/api/auth/colleges");
+    if (res.code === 0 && res.data.length) {
+      collegeSel.innerHTML = '<option value="">请选择学院</option>' +
+        res.data.map(c => `<option value="${c.id}">${c.college_name}</option>`).join("");
+    } else {
+      collegeSel.innerHTML = '<option value="">学院加载失败</option>';
+    }
+  })();
+
+  // 校级管理员不需要选学院
+  roleSel.addEventListener("change", () => {
+    const isAdmin = roleSel.value === "admin";
+    collegeField.style.display = isAdmin ? "none" : "block";
+  });
+
+  document.getElementById("regForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideMsg(msg);
+    const username = document.getElementById("username").value.trim();
+    const real_name = document.getElementById("real_name").value.trim();
+    const password = document.getElementById("password").value;
+    const password2 = document.getElementById("password2").value;
+    const role = roleSel.value;
+    const college_id = role === "admin" ? null : Number(collegeSel.value) || null;
+
+    if (password !== password2) {
+      showMsg(msg, "两次输入的密码不一致");
+      return;
+    }
+    if (role === "college" && !college_id) {
+      showMsg(msg, "请选择所属学院");
+      return;
+    }
+
+    setLoading(btn, true, "注册中...");
+    const res = await api("/api/auth/register", {
+      method: "POST",
+      body: { username, password, real_name, role, college_id }
+    });
+    setLoading(btn, false);
+    if (res.code === 0) {
+      showMsg(msg, "注册成功，正在跳转登录...", "success");
+      setTimeout(() => (window.location.href = "/login"), 800);
+    } else {
+      showMsg(msg, res.msg || "注册失败");
+    }
+  });
+</script>
+</body>
+</html>

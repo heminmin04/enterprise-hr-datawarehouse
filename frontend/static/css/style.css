@@ -1,0 +1,182 @@
+/* 智就业平台 · 全局样式（无外部依赖，离线可用） */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #1f6feb;
+  --primary-dark: #1558c0;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --border: #d0d7de;
+  --bg: #f6f8fa;
+  --danger: #d1242f;
+  --success: #1a7f37;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 登录 / 注册布局 ---------- */
+.auth-wrap {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-brand {
+  flex: 0 0 42%;
+  background: linear-gradient(145deg, #12356b 0%, #1f6feb 55%, #38a3ff 100%);
+  color: #fff;
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-brand::after {
+  content: "";
+  position: absolute;
+  width: 420px; height: 420px;
+  right: -160px; bottom: -180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+
+.auth-brand h1 { font-size: 32px; letter-spacing: 2px; margin-bottom: 14px; }
+.auth-brand .sub { font-size: 15px; line-height: 1.9; opacity: .9; }
+.auth-brand .meta { font-size: 12px; opacity: .7; line-height: 1.8; }
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 34px 32px 30px;
+  box-shadow: 0 8px 24px rgba(31,35,40,.06);
+}
+
+.auth-card h2 { font-size: 22px; margin-bottom: 6px; }
+.auth-card .desc { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field .hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.field input, .field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31,111,235,.15);
+}
+
+.btn {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:disabled { opacity: .65; cursor: not-allowed; }
+
+.btn-ghost {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--bg); }
+
+.msg {
+  display: none;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.msg.show { display: block; }
+.msg.error { background: #ffebe9; color: var(--danger); border: 1px solid #ffcecb; }
+.msg.success { background: #dafbe1; color: var(--success); border: 1px solid #aceebb; }
+
+.auth-foot {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.auth-foot a { color: var(--primary); text-decoration: none; }
+.auth-foot a:hover { text-decoration: underline; }
+
+.row2 { display: flex; gap: 12px; }
+.row2 .field { flex: 1; }
+
+/* ---------- 简易看板占位 ---------- */
+.topbar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+.topbar .logo { font-weight: 700; font-size: 16px; }
+.topbar .logo span { color: var(--primary); }
+.topbar .user { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 14px; }
+.link-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.link-btn:hover { background: var(--bg); }
+
+.page { max-width: 900px; margin: 48px auto; padding: 0 24px; }
+.panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.panel h3 { font-size: 18px; margin-bottom: 10px; }
+.panel p { font-size: 14px; color: var(--text-muted); line-height: 1.9; }
+
+@media (max-width: 860px) {
+  .auth-brand { display: none; }
+  .auth-card { box-shadow: none; border: none; padding: 10px; }
+}

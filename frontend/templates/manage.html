@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据管理 · 智就业平台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/analysis.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">智<span>就业</span> · 大学生就业数据分析平台</div>
+  <nav class="nav">
+    <a href="/dashboard">数据看板</a>
+    <a href="/analysis">多维分析</a>
+    <a href="/manage" class="active">数据管理</a>
+  </nav>
+  <div class="user">
+    <span id="userInfo"></span>
+    <button class="link-btn" id="logoutBtn">退出登录</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="chart-card">
+    <h4>数据集概况</h4>
+    <p class="drill-summary" id="datasetInfo">加载中...</p>
+  </section>
+
+  <section class="chart-card" style="margin-top:14px;">
+    <h4>上传数据文件</h4>
+    <p class="data-tip" style="margin:6px 0 12px;">
+      支持 .csv（UTF-8 / GBK），必需字段：ID、性别、专业、学历、毕业去向、就业行业、期望薪资、工作城市、满意度评分、是否有实习经历。
+      已存在的记录会按 ID 自动跳过，不会重复入库。
+    </p>
+    <div class="upload-row">
+      <input type="file" id="fileInput" accept=".csv">
+      <button class="link-btn" id="uploadBtn">开始导入</button>
+    </div>
+    <div id="msg" class="msg" style="margin-top:12px;"></div>
+    <div id="result" style="display:none;margin-top:6px;">
+      <table class="data-table" id="resultTable"></table>
+    </div>
+  </section>
+
+  <section class="chart-card" style="margin-top:14px;">
+    <h4>导入记录</h4>
+    <div class="table-wrap">
+      <table class="data-table" id="logTable"><tbody><tr><td>加载中...</td></tr></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/manage.js') }}"></script>
+</body>
+</html>
